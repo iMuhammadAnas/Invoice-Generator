@@ -44,6 +44,7 @@ table.lines{width:100%;border-collapse:collapse;font-size:14px}
 .lines td{padding:10px;border-bottom:1px solid var(--line)}
 .lines .n{width:48px;text-align:center}
 .lines .a{width:150px;text-align:right}
+.amt{display:flex;justify-content:space-between;gap:4px;width:fit-content;min-width:58px;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lines th.n{text-align:center}.lines th.a{text-align:right}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding:12px 14px;background:var(--ink);color:#fff;border-radius:4px}
 .total b{font-size:20px}
@@ -250,7 +251,11 @@ table.lines{width:100%;border-collapse:collapse;font-size:14px}
       if (!it.name.trim() && it.price === '') return;
       var p = parseFloat(it.price) || 0; total += p; n++;
       var tr = document.createElement('tr');
-      cell(tr, n, 'n'); cell(tr, it.name || '-'); cell(tr, money(p), 'a');
+      cell(tr, n, 'n'); cell(tr, it.name || '-'); var td = document.createElement('td'); td.className = 'a';
+      var box = document.createElement('div'); box.className = 'amt';
+      var cur = document.createElement('span'); cur.textContent = 'Rs';
+      var num = document.createElement('span'); num.textContent = Number(p).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      box.append(cur, num); td.appendChild(box); tr.appendChild(td);
       body.appendChild(tr);
     });
     $('pTotal').textContent = money(total) + ' PKR';
